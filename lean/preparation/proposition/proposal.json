@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist a real constant $C>0$ and a threshold $N$ such that, for every integer $n\\ge N$",
+      "id": "uniform-quantifiers",
+      "lean_fragment": "∃ (C : ℝ) (N : ℕ), 0 < C ∧\n    ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a pairwise balanced design on $n$ points",
+      "id": "design-on-n-points",
+      "lean_fragment": "∃ blocks : Finset (Finset (Fin n)),\n        ErdosLarsonTarget.IsProperPBD blocks",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "blocks $A_i\\subseteq S$ with $2\\le |A_i|<n$",
+      "id": "proper-blocks",
+      "lean_fragment": "(∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every pair of distinct points of $S$ belongs to exactly one block.",
+      "id": "unique-pair-coverage",
+      "lean_fragment": "∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every block $A_i$?\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C$$",
+      "id": "uniform-deviation",
+      "lean_fragment": "∀ block ∈ blocks, |(block.card : ℝ) - Real.sqrt (n : ℝ)| ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe014f5a4815bb8cd2046a4b2d67fd9dfde96116",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the original two-sided question, including proper blocks and unique pair coverage. Counting blocks through a point outside a given block relates it to the minimum-block-size formulation.",
+      "credit": "P. Erdős and J. Larson posed the question in 1982 and proved a power-saving bound in Theorem 1. Shrikhande and Singhi later reported a negative answer conditional on the prime-power conjecture for finite projective planes.",
+      "motivation": "Finite projective planes have blocks close to the square root of the number of points. The question asks whether one constant controls the deviation of every block at every sufficiently large point count.",
+      "statement": "Do there exist a real constant $C>0$ and a threshold $N$ such that, for every integer $n\\ge N$, there is a pairwise balanced design on $n$ points with the following bound on every block $A_i$?\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C$$",
+      "title": "Erdős–Larson problem on bounded block size deviation in pairwise balanced designs"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留原刊的双侧界、真块和点对唯一覆盖条件。从任一块外取一点，数经过该点的块，即可和最小块大小的问法互推。",
+      "credit": "P. Erdős 和 J. Larson 于 1982 年提出此问，并在定理 1 中给出带幂节省的误差界。Shrikhande 和 Singhi 后来报告了以有限射影平面阶为素数幂猜想为前提的否定答案。",
+      "motivation": "有限射影平面的块大小接近点数的平方根。原问考察对所有充分大的点数，能否用同一个常数控制每个块的偏差。",
+      "statement": "是否存在实常数 $C>0$ 和阈值 $N$，使得对每个整数 $n\\ge N$，都有一个 $n$ 点的成对平衡区组设计，且每个块 $A_i$ 都满足下列界？\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C$$",
+      "title": "Erdős 与 Larson 关于成对平衡区组设计块大小偏差有界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-073907-96AB-PairwiseBalancedDesignsWithBoundedBlockSizeDeviation",
+  "review_scope": {
+    "boundary_cases": "提高 N 可避开 n<3。严格与非严格常数界通过增大统一常数互换。",
+    "correspondence": {
+      "conclusion": "对每个充分大的 n 存在一个设计，其中所有块的大小与 √n 的双侧偏差至多 C。",
+      "correspondence": "中英文及 Lean 采用同一量词次序、真块条件与双侧界。摘要和索引的严格单侧界通过块外一点的计数与之等价，详见审核的来源完整性论证。",
+      "definitions": "有限底集重标号为 Fin n，块族取有限子集族，点对唯一覆盖由 ∃! 表示。",
+      "hypotheses": "2≤|Aᵢ|<n 且每个不同点对恰被覆盖一次。统一 C 为正实数，阈值在 n 之前选择。",
+      "reviewer": "site-review-FD19WAcBP84MMJ2MEsR7JP3OpkVDPs22q1vu-l3MaDs",
+      "scope": "此处只审核式（3）对应的真假命题。题面来源定位、作者归功和开放问题分类取自 1982 年原刊。",
+      "source_statement": "以 1982 年印刷第 130 页式（3）的问句为准，与第 129 页摘要的最小块严格下界连同正文定义对读。"
+    },
+    "dependencies": "冻结文件直接导入 Mathlib。固定 Formal Conjectures 源码和书面文献用于比对。题仓 CI 负责正式验证。",
+    "domains": "底集有 n 个点，n 及阈值是自然数。偏差、根号和 C 在实数中。",
+    "nonvacuity": "对 n≥3，点对存在且每对需要一个块。空族和全集单块都不能满足定义。",
+    "preparer": "site-publication-fe014f5a4815bb8cd2046a4b2d67fd9dfde96116",
+    "reviewer": "site-review-FD19WAcBP84MMJ2MEsR7JP3OpkVDPs22q1vu-l3MaDs",
+    "source_sha256": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102",
+    "target_digest": "005d13610978848498dd87b72160e9afeeae73ed01825567bf66768cec1b3de7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. Erdős",
+      "J. Larson"
+    ],
+    "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 130, the question ending at equation (3).",
+    "path": "README.md",
+    "prior_credit": "Erdős and Larson posed the constant-deviation question and proved a weaker power-saving estimate in Theorem 1. Shrikhande and Singhi obtained a conditional negative answer assuming the prime-power conjecture for finite projective planes. The pinned Formal Conjectures file records the equivalent minimum-block-size question.",
+    "revision": "fe014f5a4815bb8cd2046a4b2d67fd9dfde96116",
+    "sha256": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102"
+  },
+  "source_digest": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102",
+  "sources": {
+    "README.md": {
+      "sha256": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ErdosLarsonTarget.IsProperPBD {n : ℕ} (blocks : Finset (Finset (Fin n))) : Prop :=\n  (∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n) ∧\n    ∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block\n\n/-- Erdős and Larson, 1982, printed page 130, equation (3). -/\ndef wishpool_target_prop : Prop :=\n  ∃ (C : ℝ) (N : ℕ), 0 < C ∧\n    ∀ n : ℕ, N ≤ n →\n      ∃ blocks : Finset (Finset (Fin n)),\n        ErdosLarsonTarget.IsProperPBD blocks ∧\n          ∀ block ∈ blocks, |(block.card : ℝ) - Real.sqrt (n : ℝ)| ≤ C\n",
+    "state": "preparing",
+    "target_digest": "005d13610978848498dd87b72160e9afeeae73ed01825567bf66768cec1b3de7"
+  },
+  "target_id": "proposition"
+}
