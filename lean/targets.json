@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "005d13610978848498dd87b72160e9afeeae73ed01825567bf66768cec1b3de7",
-      "source": {
-        "revision": "fe014f5a4815bb8cd2046a4b2d67fd9dfde96116",
-        "path": "README.md",
-        "sha256": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102",
-        "authors": [
-          "P. Erdős",
-          "J. Larson"
-        ],
-        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 130, the question ending at equation (3).",
-        "prior_credit": "Erdős and Larson posed the constant-deviation question and proved a weaker power-saving estimate in Theorem 1. Shrikhande and Singhi obtained a conditional negative answer assuming the prime-power conjecture for finite projective planes. The pinned Formal Conjectures file records the equivalent minimum-block-size question."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist a real constant $C>0$ and a threshold $N$ such that, for every integer $n\\ge N$, there is a pairwise balanced design on $n$ points with the following bound on every block $A_i$?\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C$$",
@@ -36,7 +23,44 @@
           "title": "Erdős 与 Larson 关于成对平衡区组设计块大小偏差有界的问题",
           "value": "用一个统一常数刻画所有充分大点集上，每个块的大小能否始终接近总点数的平方根。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "提高 N 可避开 n<3。严格与非严格常数界通过增大统一常数互换。",
+        "correspondence": {
+          "conclusion": "对每个充分大的 n 存在一个设计，其中所有块的大小与 √n 的双侧偏差至多 C。",
+          "correspondence": "中英文及 Lean 采用同一量词次序、真块条件与双侧界。摘要和索引的严格单侧界通过块外一点的计数与之等价，详见审核的来源完整性论证。",
+          "definitions": "有限底集重标号为 Fin n，块族取有限子集族，点对唯一覆盖由 ∃! 表示。",
+          "hypotheses": "2≤|Aᵢ|<n 且每个不同点对恰被覆盖一次。统一 C 为正实数，阈值在 n 之前选择。",
+          "reviewer": "site-review-FD19WAcBP84MMJ2MEsR7JP3OpkVDPs22q1vu-l3MaDs",
+          "scope": "此处只审核式（3）对应的真假命题。题面来源定位、作者归功和开放问题分类取自 1982 年原刊。",
+          "source_statement": "以 1982 年印刷第 130 页式（3）的问句为准，与第 129 页摘要的最小块严格下界连同正文定义对读。"
+        },
+        "dependencies": "冻结文件直接导入 Mathlib。固定 Formal Conjectures 源码和书面文献用于比对。题仓 CI 负责正式验证。",
+        "domains": "底集有 n 个点，n 及阈值是自然数。偏差、根号和 C 在实数中。",
+        "evidence": {
+          "audit_sha256": "6bdc0dc18541cfec632ef197d071666e4c9c88d82f69f4934a334392834a294d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eee06c1d5bbfaf41dae6807ffd5efcf6568dd350c933bcac389349453dee2f82"
+        },
+        "nonvacuity": "对 n≥3，点对存在且每对需要一个块。空族和全集单块都不能满足定义。",
+        "preparer": "site-publication-fe014f5a4815bb8cd2046a4b2d67fd9dfde96116",
+        "reviewer": "site-review-FD19WAcBP84MMJ2MEsR7JP3OpkVDPs22q1vu-l3MaDs",
+        "source_sha256": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102",
+        "target_digest": "005d13610978848498dd87b72160e9afeeae73ed01825567bf66768cec1b3de7"
+      },
+      "source": {
+        "authors": [
+          "P. Erdős",
+          "J. Larson"
+        ],
+        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 130, the question ending at equation (3).",
+        "path": "README.md",
+        "prior_credit": "Erdős and Larson posed the constant-deviation question and proved a weaker power-saving estimate in Theorem 1. Shrikhande and Singhi obtained a conditional negative answer assuming the prime-power conjecture for finite projective planes. The pinned Formal Conjectures file records the equivalent minimum-block-size question.",
+        "revision": "fe014f5a4815bb8cd2046a4b2d67fd9dfde96116",
+        "sha256": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102"
+      },
+      "state": "ready",
+      "target_digest": "005d13610978848498dd87b72160e9afeeae73ed01825567bf66768cec1b3de7"
     }
   }
 }
