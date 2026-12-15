@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "可以把 C 增大为正数、把 N 提高到至少 3，等价性不受有限前缀影响。",
+      "clause": "uniform-quantifiers",
+      "conclusion": "该尾部每个 n 都须有满足同一 C 的设计。",
+      "definitions": "式（3）的 O(1) 表示对充分大 n 有统一偏差界。",
+      "dependencies": "第 129 页定理 1 的渐近语境和第 130 页式（3）。",
+      "hypotheses": "C>0。n 是点数，取自然数。原论文的充分大语境允许选任一适用自然数阈值。",
+      "nonvacuity": "任一有限 N 之上仍有无限多个 n，且每个 n 都需给出见证。",
+      "quantifiers": "先选同一实常数 C 与自然数阈值 N，再遍历所有 n≥N。",
+      "scope_and_credit": "P. Erdős 与 J. Larson 在 1982 年提出的常数偏差子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "底集大小 n 与块数独立。原刊以 m 表示块数。",
+      "clause": "design-on-n-points",
+      "conclusion": "在恰有 n 个点的底集上得到成对平衡区组设计。",
+      "definitions": "Fin n 有 n 个点。两层 Finset 表示有限的点子集族。可把任意 n 点底集重标号为 Fin n。",
+      "dependencies": "第 129 页正文首段与 Target.lean 内的 IsProperPBD 定义。",
+      "hypotheses": "blocks 满足 IsProperPBD，定义同时要求块大小和两点唯一覆盖。",
+      "nonvacuity": "n≥3 时，任意两个点都要求存在覆盖块，空块族无法满足条件。",
+      "quantifiers": "每个 n≥N 可单独选择族 blocks，随后核对该族的全部条件。",
+      "scope_and_credit": "这落实原刊的组合设计对象，并允许各 n 有不同的设计。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二点块允许，全集块被严格上限排除。n=2 时无真设计，可提高 N。",
+      "clause": "proper-blocks",
+      "conclusion": "保留原刊的 2≤|Aᵢ|<n 两个端点条件。",
+      "definitions": "block 的类型保证它是 Fin n 的子集，card 是其自然数基数。",
+      "dependencies": "第 129 页正文的大小限制。真子集条件也保证从每块外可取一点。",
+      "hypotheses": "所有块至少有两个点，并且都是底集的真子集。",
+      "nonvacuity": "对 n≥3，所有二点子集构成满足定义的族。",
+      "quantifiers": "遍历所选族的每个 block。",
+      "scope_and_credit": "原刊、索引和固定 Formal Conjectures 声明都采用相同的真块范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换 x 与 y 不改变见证。一个至少含两点的块若重复计入，就会违反点对唯一性。",
+      "clause": "unique-pair-coverage",
+      "conclusion": "∃! 同时要求存在性与唯一性。量化有序写法与无序点对等价。",
+      "definitions": "x∈block 与 y∈block 等价于二元子集 {x,y} 包含于该块。",
+      "dependencies": "第 129 页正文首段。固定上游的 IsPairwiseBalancedDesign 用基数为 2 的子集表达同一条件。",
+      "hypotheses": "采用原刊的两点覆盖约定，x≠y 将对角线排除。",
+      "nonvacuity": "n≥2 有待覆盖的点对。提高初始阈值可避开 n=0、1。",
+      "quantifiers": "每个 x,y∈Fin n 且 x≠y 都对应唯一一个块。",
+      "scope_and_credit": "原刊定义的准确对应，用于从块外一点作计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "偏差恰等于 C 也满足该界。换到摘要的严格下界时可将 C 增加 1。",
+      "clause": "uniform-deviation",
+      "conclusion": "保留双侧界 | |Aᵢ|−√n |≤C，等价于式（3）的统一 O(1)。",
+      "definitions": "块基数与点数提升到实数。Real.sqrt 应用于非负的 n，绝对值计算双侧偏差。",
+      "dependencies": "第 130 页式（3）及第 129 页摘要。反向从严格下界推出上界用真块和点对唯一性。",
+      "hypotheses": "块族满足真成对平衡设计条件。",
+      "nonvacuity": "有限的 C 在无限尾部生效。所有二点块的设计随 n 增大会超出任何固定的 C。",
+      "quantifiers": "同一 C 同时约束所有 n≥N 所选族的每个块。",
+      "scope_and_credit": "原刊将式（3）留作开放问题。定理 1 给出幂节省误差，式（4）给出依赖素数间隙假设的对数平方误差。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eee06c1d5bbfaf41dae6807ffd5efcf6568dd350c933bcac389349453dee2f82",
+  "repository": "lean4human/L4H-20261215-073907-96AB-PairwiseBalancedDesignsWithBoundedBlockSizeDeviation",
+  "reviewer_operation": "site-review-FD19WAcBP84MMJ2MEsR7JP3OpkVDPs22q1vu-l3MaDs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 129 页给出底集、块的真子集条件与点对唯一覆盖，第 130 页式（3）提出统一有界偏差，第 132 和 134 页确认在该版中仍是提问。五条对照覆盖统一常数、充分大点数、逐点数存在设计、块限制、唯一覆盖和逐块双侧界。设 k 是最小块大小，D 是任一块。由 |D|<n 取 x∉D。每个 y∈D 与 x 决定唯一块，这些块互异，否则该块和 D 会共享一对点。它们除 x 外两两不交，否则某一点与 x 同属两个块。故 |D|(k−1)≤n−1。若 k>√n−C，令 d=C+1 并提高阈值至 √n≥2d，则 |D|≤(n−1)/(√n−d)≤√n+2d，原下界同时成立。反向将双侧常数 C 换为 C+1 即得严格下界。 证明整个命题或其否定都能回答此子问。",
+  "source_digest": "1f2985ed769fc27ae8cb139169476b97d759564815c220233aba17916a46f102",
+  "target_id": "proposition"
+}
